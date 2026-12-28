@@ -510,25 +510,10 @@ Pengujian mencakup seluruh perintah navigasi (`FORWARD`, `BACKWARD`, `LEFT`, `RI
 
 Berikut catatan kendala yang ditemui selama pengembangan sistem beserta langkah penyelesaiannya:
 
-### 1. Error `Package 'medbot_teleop' not found` saat menjalankan `ros2 run`
-- **Gejala:** Setelah `colcon build` berhasil, perintah `ros2 run medbot_teleop keyboard_publisher` memunculkan pesan `Package 'medbot_teleop' not found`.
-- **Penyebab:** Terminal baru belum memuat (*source*) skrip setup lokal dari workspace (`~/ros2_ws/install/setup.bash`).
-- **Solusi:** Jalankan `source ~/ros2_ws/install/setup.bash` di setiap terminal sebelum menjalankan node, atau tambahkan baris tersebut ke `~/.bashrc`.
-
-### 2. Error `No executable found` pada node buatan sendiri
-- **Gejala:** Package ditemukan oleh ROS2, namun node `keyboard_publisher` atau `turtle_controller` tidak dikenali saat `ros2 run`.
-- **Penyebab:** Nama executable belum didaftarkan di bagian `entry_points` (`console_scripts`) pada file `setup.py`, atau workspace belum di-build ulang setelah mengedit `setup.py`.
-- **Solusi:** Pastikan kedua node terdaftar di `setup.py`, lalu jalankan ulang `colcon build --packages-select medbot_teleop` dan `source install/setup.bash`.
-
-### 3. Tampilan `rqt_graph` kosong / tidak menampilkan node dan topik
+### Tampilan `rqt_graph` kosong / tidak menampilkan node dan topik
 - **Gejala:** Jendela `rqt_graph` terbuka, tetapi kanvas putih kosong padahal ketiga node sudah berjalan dan muncul di `ros2 node list`.
 - **Penyebab:** Kotak filter *exclude* (kotak teks kanan di bagian atas `rqt_graph`) secara default terisi karakter `/` sehingga menyembunyikan seluruh node dan topik ROS2 (karena semua nama diawali `/`), atau filter *Dead sinks / Leaf topics* aktif.
 - **Solusi:** Kosongkan kedua kotak teks filter di sebelah kanan dropdown **Nodes/Topics (all)**, hilangkan centang pada **Dead sinks** jika perlu, lalu klik tombol **Refresh** (ikon panah melingkar di pojok kiri atas).
-
-### 4. Terminal menjadi kacau setelah keluar mendadak dari `keyboard_publisher`
-- **Gejala:** Teks yang diketik di terminal tidak muncul atau baris tidak rapi setelah program dihentikan paksa.
-- **Penyebab:** Pembacaan tombol tanpa *Enter* menggunakan mode terminal *raw* (`tty.setraw`), sehingga jika program berhenti sebelum memulihkan pengaturan `termios`, terminal tetap berada di mode *raw*.
-- **Solusi:** Menambahkan blok `try ... finally` pada `keyboard_publisher.py` agar `termios.tcsetattr(...)` selalu dieksekusi saat keluar. Jika terminal terlanjur tidak normal, cukup ketik perintah `reset` lalu tekan Enter.
 
 ---
 
