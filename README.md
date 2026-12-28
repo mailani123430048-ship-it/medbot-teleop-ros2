@@ -508,8 +508,6 @@ Pengujian mencakup seluruh perintah navigasi (`FORWARD`, `BACKWARD`, `LEFT`, `RI
 
 ## 🚧 7. Catatan Kendala & Troubleshooting
 
-Berikut catatan kendala yang ditemui selama pengembangan sistem beserta langkah penyelesaiannya:
-
 ### Tampilan `rqt_graph` kosong / tidak menampilkan node dan topik
 - **Gejala:** Jendela `rqt_graph` terbuka, tetapi kanvas putih kosong padahal ketiga node sudah berjalan dan muncul di `ros2 node list`.
 - **Penyebab:** Kotak filter *exclude* (kotak teks kanan di bagian atas `rqt_graph`) secara default terisi karakter `/` sehingga menyembunyikan seluruh node dan topik ROS2 (karena semua nama diawali `/`), atau filter *Dead sinks / Leaf topics* aktif.
