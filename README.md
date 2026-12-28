@@ -506,12 +506,19 @@ Pengujian mencakup seluruh perintah navigasi (`FORWARD`, `BACKWARD`, `LEFT`, `RI
 
 ---
 
-## 🚧 7. Catatan Kendala & Troubleshooting
-
-### Tampilan `rqt_graph` kosong / tidak menampilkan node dan topik
-- **Gejala:** Jendela `rqt_graph` terbuka, tetapi kanvas putih kosong padahal ketiga node sudah berjalan dan muncul di `ros2 node list`.
-- **Penyebab:** Kotak filter *exclude* (kotak teks kanan di bagian atas `rqt_graph`) secara default terisi karakter `/` sehingga menyembunyikan seluruh node dan topik ROS2 (karena semua nama diawali `/`), atau filter *Dead sinks / Leaf topics* aktif.
-- **Solusi:** Kosongkan kedua kotak teks filter di sebelah kanan dropdown **Nodes/Topics (all)**, hilangkan centang pada **Dead sinks** jika perlu, lalu klik tombol **Refresh** (ikon panah melingkar di pojok kiri atas).
+🚧 7. Catatan Kendala & Troubleshooting
+1. Tampilan rqt_graph kosong / tidak menampilkan node dan topik
+Gejala: Jendela rqt_graph terbuka, tetapi kanvas putih kosong padahal ketiga node sudah berjalan dan muncul di ros2 node list.
+Penyebab: Kotak filter exclude (kotak teks kanan di bagian atas rqt_graph) secara default terisi karakter / sehingga menyembunyikan seluruh node dan topik ROS2 (karena semua nama diawali /), atau filter Dead sinks / Leaf topics aktif.
+Solusi: Kosongkan kedua kotak teks filter di sebelah kanan dropdown Nodes/Topics (all), hilangkan centang pada Dead sinks jika perlu, lalu klik tombol Refresh (ikon panah melingkar di pojok kiri atas).
+2. Error Package 'medbot_teleop' not found pada tab terminal baru
+Gejala: Setelah colcon build selesai, perintah ros2 run medbot_teleop turtle_controller atau keyboard_publisher di tab terminal baru memunculkan pesan Package 'medbot_teleop' not found.
+Penyebab: Terminal baru hanya memuat environment bawaan ROS2 (/opt/ros/jazzy/setup.bash) dan belum memuat (source) hasil build workspace lokal (~/ros2_ws/install/setup.bash).
+Solusi: Jalankan source ~/ros2_ws/install/setup.bash sebelum menjalankan node di setiap tab terminal baru, atau tambahkan perintah tersebut ke ~/.bashrc agar otomatis aktif setiap kali terminal dibuka.
+3. Seluruh node berhenti saat terminal Ubuntu / WSL tertutup mendadak
+Gejala: Ketika laptop mati mendadak atau seluruh tab terminal Ubuntu tertutup, jendela turtlesim serta kedua node (keyboard_publisher dan turtle_controller) ikut berhenti.
+Penyebab: Setiap node ROS2 berjalan sebagai proses aktif di dalam sesi terminal masing-masing, sehingga proses akan berakhir saat sesi terminal ditutup.
+Solusi: Tidak perlu melakukan colcon build ulang karena kode dan hasil build tersimpan permanen di ~/ros2_ws/. Cukup buka kembali 3 tab terminal Ubuntu, lakukan source ~/ros2_ws/install/setup.bash, lalu jalankan ulang turtlesim_node, turtle_controller, dan keyboard_publisher.
 
 ---
 
