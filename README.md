@@ -39,7 +39,7 @@
 | :-: | :--- | :---: | :--- |
 | 1 | `Mailani Anatasya` | `123430048` | Perancangan Node Publisher & Pengujian |
 | 2 | `Muharrahmi` | `123430058` | Perancangan Node Subscriber & Integrasi Turtlesim |
-| 3 | `Isi Nama Anggota 3` | `Isi NIM` | Dokumentasi GitHub, RQT Graph & Troubleshooting |
+| 3 | `Yaumil Adhha` | `123430020` | Dokumentasi GitHub, RQT Graph & Troubleshooting |
 
 ---
 
