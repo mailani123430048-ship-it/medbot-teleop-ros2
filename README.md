@@ -38,7 +38,7 @@
 | No | Nama Lengkap | NIM | Peran dalam Projek |
 | :-: | :--- | :---: | :--- |
 | 1 | `[Mailani Anatasya]` | `[123430048]` | Perancangan Node Publisher & Pengujian |
-| 2 | `[Isi Nama Anggota 2]` | `[Isi NIM]` | Perancangan Node Subscriber & Integrasi Turtlesim |
+| 2 | `[Muharrahmi]` | `[123430058]` | Perancangan Node Subscriber & Integrasi Turtlesim |
 | 3 | `[Isi Nama Anggota 3]` | `[Isi NIM]` | Dokumentasi GitHub, RQT Graph & Troubleshooting |
 
 ---
